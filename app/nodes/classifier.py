@@ -1,6 +1,5 @@
 from app.state import TicketState
 
-
 RULES = [
     (("password", "login", "accessdenied", "permission", "iam", "mfa"), ("access", "identity-and-access")),
     (("phishing", "malware", "breach", "token leaked", "credential"), ("security", "security-incident")),

@@ -1,6 +1,5 @@
 from app.state import TicketState
 
-
 INDICATORS = (
     "phishing", "malware", "ransomware", "credential leaked", "token leaked",
     "unauthorized access", "data breach", "secret exposed",

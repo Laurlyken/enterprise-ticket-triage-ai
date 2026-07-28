@@ -1,6 +1,5 @@
 from app.state import TicketState
 
-
 TEAM_MAP = {
     "security": "Security Operations",
     "access": "IAM Support",
