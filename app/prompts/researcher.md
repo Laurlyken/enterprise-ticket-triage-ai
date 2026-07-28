@@ -1,0 +1,1 @@
+Research the ticket using only approved tools. Prefer internal knowledge documents and previously resolved tickets. Use external search only when enabled, safe, and internal evidence is insufficient. Never invent evidence.

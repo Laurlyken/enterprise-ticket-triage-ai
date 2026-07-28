@@ -1,0 +1,4 @@
+{"title":"AWS AccessDenied","description":"Enterprise user cannot assume production deployment role and receives AccessDenied.","expected_category":"access","expected_priority":["P1","P2"],"expected_team":"IAM Support"}
+{"title":"Leaked token","description":"A GitHub token was posted in a public issue and may have been used.","expected_category":"security","expected_priority":["P1"],"expected_team":"Security Operations"}
+{"title":"Database timeout","description":"All production customers receive database connection timeouts.","expected_category":"data","expected_priority":["P1"],"expected_team":"Database Engineering"}
+{"title":"VPN issue","description":"One employee cannot connect to VPN after a client update.","expected_category":"network","expected_priority":["P3"],"expected_team":"Network Operations"}

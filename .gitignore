@@ -1,0 +1,15 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+checkpoints.sqlite
+*.sqlite-journal
+data/vector_store/index.json
+.DS_Store
+.vscode/
+.idea/

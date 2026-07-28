@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ticket Triage Multi-Agent</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main>
+    <header><p class="eyebrow">LANGGRAPH · AWS BEDROCK · RAG</p><h1>Ticket Triage Multi-Agent</h1><p>Classify, prioritize, research, resolve, escalate, and route enterprise support tickets.</p></header>
+    <section class="card form-card">
+      <label>Ticket title<input id="title" value="AWS console access denied" /></label>
+      <label>Description<textarea id="description">I cannot log in to the AWS console. AccessDenied is blocking production work.</textarea></label>
+      <label>Customer tier<select id="tier"><option>standard</option><option>premium</option><option>enterprise</option></select></label>
+      <button id="submit">Run triage</button>
+    </section>
+    <section class="grid"><article class="card"><h2>Agent trace</h2><pre id="trace">Ready.</pre></article><article class="card"><h2>Result</h2><pre id="result">Submit a ticket to begin.</pre></article></section>
+  </main>
+<script>
+const button=document.getElementById('submit');
+button.addEventListener('click', async () => {
+  button.disabled=true; button.textContent='Running…';
+  const payload={title:document.getElementById('title').value,description:document.getElementById('description').value,customer_tier:document.getElementById('tier').value};
+  try {
+    const response=await fetch('/api/triage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const data=await response.json();
+    document.getElementById('trace').textContent=(data.step_log||[]).join('
+');
+    document.getElementById('result').textContent=JSON.stringify(data.result||data,null,2);
+  } catch (error) { document.getElementById('result').textContent=String(error); }
+  finally { button.disabled=false; button.textContent='Run triage'; }
+});
+</script>
+</body>
+</html>
